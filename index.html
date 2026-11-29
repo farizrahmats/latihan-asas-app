@@ -59,6 +59,7 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;margin:0;line-heigh
 .count{color:var(--muted);font-weight:700;font-size:14px;display:flex;justify-content:space-between}
 .qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:12px}
 .qtext{font-size:20px;font-weight:800;margin:0 0 16px;unicode-bidi:plaintext}
+.tag{display:inline-block;background:var(--sun);color:var(--sunInk);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:10px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:700 17px "Nunito","Noto Naskh Arabic",sans-serif;cursor:pointer}
 .opt .l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-weight:800}
@@ -558,6 +559,181 @@ const DATA = [
 ["Saméméh ulin ucing sumput, pikeun nangtukeun saha nu jadi ucing biasana ku cara …",["hompimpah atawa suit","dahar","saré","mandi"],0]
 ]}
 ];
+// Soal tantangan (lebih sulit): selalu ikut dalam setiap latihan
+const PER=25;
+const HARD={
+bindo:[
+["“Rina sangat rajin merawat bunga di taman rumahnya. Setiap pagi ia menyiram bunga. Seminggu sekali ia memberi pupuk.” Ide pokok paragraf tersebut adalah …",["Rina sangat rajin merawat bunga di taman rumahnya","Setiap pagi ia menyiram bunga","Seminggu sekali ia memberi pupuk","Bunga di taman tumbuh subur"],0],
+["Paragraf berjudul “Manfaat Berolahraga”. Kalimat yang TIDAK cocok menjadi gagasan pendukungnya adalah …",["Bola sepak terbuat dari kulit sintetis.","Olahraga membuat tubuh sehat.","Olahraga melatih kekuatan otot.","Olahraga membuat tidur lebih nyenyak."],0],
+["Penulisan kalimat langsung yang benar adalah …",["Ibu bertanya, “Kapan kamu pulang?”","Ibu bertanya, “kapan kamu pulang?”","ibu bertanya “Kapan kamu pulang.”","Ibu bertanya, “Kapan kamu pulang.”"],0],
+["Kalimat efektif di bawah ini adalah …",["Banyak siswa hadir di lapangan.","Banyak para siswa hadir di lapangan.","Adik naik ke atas tangga.","Kakak mundur ke belakang."],0],
+["Kalimat yang semua katanya baku adalah …",["Ayah pergi ke apotek pada hari Jumat.","Ayah pergi ke apotik pada hari Jumat.","Ayah pergi ke apotek pada hari Jum’at.","Ayah pigi ke apotek pada hari Jumat."],0],
+["“Adik adalah buah hati ibu.” Makna kata buah hati adalah …",["anak yang sangat disayangi","buah yang berbentuk hati","makanan kesukaan ibu","anak yang nakal"],0],
+["“Dimas ringan tangan, ia selalu membantu temannya.” Makna ringan tangan dalam kalimat itu adalah …",["suka menolong","tangannya kecil","suka memukul","tangannya tidak berat"],0],
+["Kamu ingin mengetahui alasan Pak Guru memilih menjadi guru. Pertanyaan yang tepat adalah …",["Mengapa Bapak memilih menjadi guru?","Kapan Bapak menjadi guru?","Di mana Bapak mengajar?","Siapa nama Bapak?"],0],
+["Panci dibuat dari logam karena logam …",["dapat menghantarkan panas dengan baik","mudah pecah","bening dan tembus pandang","mudah menyerap air"],0],
+["“Pohon hijau, kau beri kami udara segar. Jangan ada yang menebangmu sembarangan.” Pesan puisi tersebut adalah …",["kita harus menjaga dan merawat pohon","pohon harus ditebang","udara tidak penting","pohon berwarna hijau"],0]
+],
+akidah:[
+["Budi mendapat sepeda baru dari ayah. Bentuk syukur dengan perbuatan yang paling tepat adalah …",["merawat sepeda dan memakainya untuk hal yang baik","mengucapkan alhamdulillah","memamerkan sepeda kepada teman","menyimpan sepeda tanpa dipakai"],0],
+["Mengucapkan “alhamdulillah” setelah makan termasuk bersyukur dengan …",["lisan","hati","perbuatan","harta"],0],
+["Temanmu tidak sengaja menumpahkan air ke bukumu. Sikap yang meneladani sifat Al-Halim adalah …",["memaafkan dan tidak marah","menumpahkan air ke bukunya","melaporkan sambil berteriak","tidak mau berteman lagi"],0],
+["Allah Al-Wahhab memberi karunia kepada makhluk-Nya tanpa …",["mengharapkan balasan","kasih sayang","rasa adil","kekuasaan"],0],
+["Ibu menyuruhmu belajar saat kamu menonton acara TV kesukaan. Sikap taat yang benar adalah …",["mematikan TV lalu segera belajar","menunggu acaranya selesai dulu","pura-pura tidak mendengar","belajar sambil menonton TV"],0],
+["Kamu melihat sampah di depan kelas, padahal bukan milikmu. Sikap yang tepat adalah …",["memungut dan membuangnya ke tempat sampah","membiarkannya karena bukan milikmu","menendangnya ke kelas lain","menyuruh adik kelas membuangnya"],0],
+["Nabi Ismail menjawab ayahnya, “Lakukanlah apa yang diperintahkan Allah kepadamu.” Jawaban ini menunjukkan sikap …",["taat dan ikhlas","takut dan marah","sombong","ragu-ragu"],0],
+["Siti Hajar ditinggal di lembah yang tandus bersama Ismail bayi, tetapi ia yakin Allah tidak akan menyia-nyiakannya. Sikap ini disebut …",["tawakal","putus asa","sombong","kufur"],0],
+["Siti Hajar berlari-lari kecil antara bukit Safa dan Marwah sebanyak … kali.",["7","5","3","10"],0],
+["Contoh sikap sabar dalam kehidupan sehari-hari adalah …",["tetap tenang ketika harus antre lama","menyerobot antrean","marah ketika kalah bermain","menangis ketika diminta belajar"],0]
+],
+ppkn:[
+["Warna dasar perisai pada lambang sila pertama adalah …",["hitam","merah","putih","kuning"],0],
+["Mata rantai pada lambang sila kedua berbentuk persegi dan bulat yang melambangkan …",["laki-laki dan perempuan","siang dan malam","kaya dan miskin","guru dan murid"],0],
+["Kepala banteng melambangkan sila keempat karena banteng adalah hewan yang suka …",["berkumpul bersama-sama","hidup menyendiri","berlari kencang","bertarung"],0],
+["Warga dari berbagai suku bekerja bakti membersihkan lingkungan bersama-sama. Ini pengamalan sila ke- …",["3","1","2","5"],0],
+["Ketika terjadi perbedaan pendapat dalam kelompok, sikap yang sesuai sila keempat adalah …",["bermusyawarah dan menerima keputusan bersama","memaksakan pendapat sendiri","keluar dari kelompok","diam lalu marah di belakang"],0],
+["Hari Lahir Pancasila diperingati setiap tanggal …",["1 Juni","17 Agustus","1 Oktober","28 Oktober"],0],
+["Tokoh yang pertama kali mengusulkan nama “Pancasila” adalah …",["Ir. Soekarno","Mohammad Yamin","Soepomo","Mohammad Hatta"],0],
+["Pernyataan berikut yang merupakan kewajiban siswa adalah …",["mengikuti upacara bendera","mendapatkan rapor","mendapatkan pelajaran","memakai fasilitas perpustakaan"],0],
+["Andi tidak pernah mengerjakan PR. Akibat yang mungkin terjadi adalah …",["Andi tertinggal pelajaran dan ditegur guru","nilai Andi semakin bagus","Andi mendapat hadiah","teman-teman meniru Andi"],0],
+["Warga sering membuang sampah sembarangan di lingkungan rumah. Akibatnya …",["lingkungan kotor dan muncul penyakit","lingkungan menjadi indah","udara menjadi segar","warga menjadi sehat"],0]
+],
+arab:[
+["Kalimat yang benar adalah …",["هٰذِهِ دَجَاجَةٌ","هٰذَا دَجَاجَةٌ","هٰذِهِ قِطٌّ","هٰذَا بَقَرَةٌ"],0],
+["Kalimat yang benar adalah …",["هٰذَا حِصَانٌ","هٰذِهِ حِصَانٌ","هٰذِهِ أَسَدٌ","هٰذَا دَجَاجَةٌ"],0],
+["Kata benda perempuan (muannats) biasanya diakhiri huruf …",["ة (ta marbutah)","ا (alif)","ن (nun)","م (mim)"],0],
+["هَلْ هٰذِهِ بَقَرَةٌ؟ (gambarnya ayam). Jawaban yang benar adalah …",["لَا، هٰذِهِ دَجَاجَةٌ","نَعَمْ، هٰذِهِ بَقَرَةٌ","لَا، هٰذَا دَجَاجَةٌ","نَعَمْ، هٰذِهِ دَجَاجَةٌ"],0],
+["Arti dari هٰذَا أَرْنَبٌ adalah …",["Ini kelinci","Itu kelinci","Ini kucing","Apakah ini kelinci?"],0],
+["Bahasa Arabnya “Ini kucing” adalah …",["هٰذَا قِطٌّ","هٰذِهِ قِطٌّ","هَلْ هٰذَا قِطٌّ؟","هٰذَا أَرْنَبٌ"],0],
+["Arti dari أَنَا مَرِيْضٌ adalah …",["Saya sakit","Saya sehat","Saya guru","Saya lapar"],0],
+["Arti dari عِنْدِيْ صُدَاعٌ adalah …",["Saya sakit kepala","Saya batuk","Saya demam","Saya pilek"],0],
+["Pelajaran yang mempelajari angka dan berhitung dalam bahasa Arab adalah …",["الرِّيَاضِيَّاتُ","الرِّيَاضَةُ","الْعُلُوْمُ","اللُّغَةُ الْعَرَبِيَّةُ"],0],
+["Ahmad suka berlari dan bermain bola. Pelajaran yang paling ia sukai adalah …",["الرِّيَاضَةُ","الرِّيَاضِيَّاتُ","الْعُلُوْمُ","اللُّغَةُ الْإِنْدُوْنِيْسِيَّةُ"],0]
+],
+quran:[
+["Ayat Al-Fatihah yang berisi permohonan agar ditunjukkan jalan yang lurus adalah ayat ke- …",["6","5","2","7"],0],
+["Dalam salat Subuh, surah Al-Fatihah dibaca sebanyak … kali.",["2","3","4","1"],0],
+["Dalam salat Isya, surah Al-Fatihah dibaca sebanyak … kali.",["4","3","2","5"],0],
+["Surah yang berisi permohonan perlindungan dari bisikan setan adalah surah …",["An-Nas","Al-Falaq","Al-Ikhlas","Al-Fatihah"],0],
+["Surah Al-Falaq mengajarkan kita berlindung kepada Allah dari kejahatan …",["orang yang dengki","setan yang membisikkan","orang yang lapar","orang yang berpuasa"],0],
+["Urutan surah yang benar di akhir Al-Qur’an adalah …",["Al-Ikhlas – Al-Falaq – An-Nas","An-Nas – Al-Falaq – Al-Ikhlas","Al-Falaq – Al-Ikhlas – An-Nas","Al-Ikhlas – An-Nas – Al-Falaq"],0],
+["Arti “lam yalid wa lam yulad” adalah …",["Allah tidak beranak dan tidak diperanakkan","Allah Maha Esa","Allah tempat meminta segala sesuatu","tidak ada yang setara dengan Allah"],0],
+["Arti “Allahush shamad” adalah …",["Allah tempat meminta segala sesuatu","Allah Maha Esa","Allah tidak beranak","Allah Maha Pengasih"],0],
+["Bacaan di akhir ayat “qul a’udzu birabbil falaq” ketika berhenti termasuk qalqalah …",["kubra","sugra","idgam","ikhfa"],0],
+["Hadis keutamaan salat berjemaah 27 derajat diriwayatkan dari sahabat …",["Abdullah bin Umar","Abu Bakar","Umar bin Khattab","Utsman bin Affan"],0]
+],
+inggris:[
+["Sinta: “Hello, I am Sinta.” Budi: “…”",["Hi Sinta, I am Budi. Nice to meet you.","Good night, Sinta.","I am sorry, Sinta.","Happy birthday, Sinta."],0],
+["“It is half past four.” Artinya pukul …",["04.30","04.00","05.30","03.30"],0],
+["Fifteen + twenty = …",["thirty-five","thirty","forty-five","twenty-five"],0],
+["“Forty-seven” adalah angka …",["47","74","40","57"],0],
+["Susun kata berikut: you – old – how – are",["How old are you?","How are you old?","Old how are you?","Are you how old?"],0],
+["“Can I have some water, please?” Jawaban yang sopan adalah …",["Of course. Here you are.","No, I don’t want.","Good morning.","I am nine years old."],0],
+["Kamu terlambat masuk kelas. Ungkapan yang tepat kepada guru adalah …",["I am sorry, I am late.","Happy birthday, Teacher.","Good night, Teacher.","Nice to meet you, Teacher."],0],
+["“I use it to cut paper.” Benda yang dimaksud adalah …",["scissors","ruler","eraser","glue"],0],
+["“It is yellow and long. Monkeys like it.” Makanan yang dimaksud adalah …",["banana","apple","bread","rice"],0],
+["“What time do you go to school?” Jawaban yang tepat adalah …",["I go to school at seven o’clock.","I go to school by bike.","I am a student.","I like my school."],0]
+],
+fikih:[
+["Budi berpuasa, tetapi siang hari ia berbohong kepada temannya. Puasa Budi …",["tetap sah, tetapi pahalanya berkurang","batal dan harus diganti","sah dan pahalanya bertambah","harus dihentikan"],0],
+["Perbuatan berikut yang membatalkan puasa adalah …",["muntah dengan sengaja","bergunjing","marah-marah","tidur seharian"],0],
+["Puasa Arafah memiliki keutamaan menghapus dosa …",["setahun yang lalu dan setahun yang akan datang","sehari saja","seminggu yang lalu","sebulan yang akan datang"],0],
+["Pada tanggal 1 Syawal, Rudi ingin berpuasa sunah. Hukumnya adalah …",["haram","sunah","wajib","boleh"],0],
+["Jika salat Tarawih 8 rakaat dan Witir 3 rakaat, jumlah seluruh rakaatnya adalah …",["11","10","23","8"],0],
+["Jika salat Tarawih 20 rakaat dan Witir 3 rakaat, jumlah seluruh rakaatnya adalah …",["23","20","11","22"],0],
+["Salat Jumat dikerjakan sebagai pengganti salat …",["Zuhur","Asar","Subuh","Duha"],0],
+["Berikut ini yang tidak wajib salat Jumat adalah …",["orang yang sedang sakit","laki-laki dewasa yang sehat","guru laki-laki muslim","pedagang laki-laki muslim yang sehat"],0],
+["Yang termasuk rukun khotbah Jumat adalah …",["membaca hamdalah dan selawat","membacakan pengumuman","bercerita lucu","membagikan makanan"],0],
+["Saat khatib berkhotbah, temanmu mengajak berbicara. Sikap yang tepat adalah …",["tetap diam dan mendengarkan khotbah","menjawab ajakan teman","keluar dari masjid","bermain bersama teman"],0]
+],
+pjok:[
+["Urutan gerakan roll depan yang benar adalah …",["jongkok, tangan di matras, dagu ke dada, berguling, kembali jongkok","berguling, jongkok, dagu ke dada, berdiri","berdiri, melompat, berguling, duduk","tidur telentang, berguling, jongkok"],0],
+["Agar leher tidak cedera saat roll depan, kita harus …",["menempelkan dagu ke dada sehingga tengkuk menyentuh matras","mengangkat kepala tinggi-tinggi","menumpu dengan dahi","berguling secepat mungkin"],0],
+["Lari zig-zag menghindari rintangan termasuk gerak …",["lokomotor","non lokomotor","manipulatif","berirama"],0],
+["Mengayunkan lengan ke depan dan ke belakang tanpa berpindah tempat termasuk gerak …",["non lokomotor","lokomotor","manipulatif","melompat"],0],
+["Menggiring bola dengan kaki termasuk gerak …",["manipulatif","non lokomotor","berirama","senam lantai"],0],
+["Berjalan sambil memantulkan bola menggabungkan gerak …",["lokomotor dan manipulatif","non lokomotor dan berirama","senam lantai dan renang","non lokomotor saja"],0],
+["Dalam senam irama, hitungan 1×8 artinya …",["delapan hitungan","satu hitungan","enam belas hitungan","delapan menit"],0],
+["Lompat katak termasuk gerak …",["lokomotor","non lokomotor","manipulatif","memutar"],0],
+["Temanmu belum bisa melakukan roll depan. Sikap yang tepat adalah …",["membantu dan menyemangatinya","menertawakannya","meninggalkannya","melarangnya berlatih"],0],
+["Manfaat pendinginan setelah olahraga adalah …",["mengembalikan otot ke keadaan rileks","membuat otot tegang","menambah rasa lelah","membuat cepat lapar"],0]
+],
+ski:[
+["Masyarakat Arab pra-Islam banyak yang berdagang karena …",["tanahnya tandus sehingga sulit untuk bertani","mereka tidak suka bertani","banyak sungai besar","dilarang beternak"],0],
+["Pada musim dingin, kafilah dagang Quraisy berdagang ke negeri …",["Yaman","Syam","Mesir","Persia"],0],
+["Tahun kelahiran Nabi disebut Tahun Gajah karena …",["pasukan bergajah pimpinan Abrahah hendak menghancurkan Kakbah","banyak gajah lahir pada tahun itu","Nabi suka menunggang gajah","orang Arab beternak gajah"],0],
+["Nabi Muhammad saw. kecil disusui di desa Bani Sa’ad karena …",["udara desa sehat dan bahasa Arabnya fasih","ibunya sedang pergi berdagang","di kota tidak ada makanan","kakeknya tinggal di desa"],0],
+["Ibunda Nabi, Siti Aminah, wafat di desa …",["Abwa","Thaif","Badar","Uhud"],0],
+["Kakek Nabi, Abdul Muthalib, wafat ketika Nabi berusia … tahun.",["8","6","12","4"],0],
+["Nabi Muhammad saw. ikut berdagang ke Syam dan bertemu pendeta Buhaira ketika berusia … tahun.",["12","6","8","25"],0],
+["Tujuan peristiwa pembelahan dada Nabi Muhammad saw. adalah …",["membersihkan hati Nabi","mengobati penyakit Nabi","menguji keberanian Halimah","menghukum Nabi"],0],
+["Nabi Muhammad saw. mendapat gelar Al-Amin karena …",["selalu jujur dan menjaga amanah","paling kaya di Makkah","paling kuat di antara pemuda","pandai berperang"],0],
+["Contoh meneladani sifat Al-Amin di sekolah adalah …",["mengembalikan barang teman yang ditemukan","menyimpan barang temuan untuk diri sendiri","mencontek saat ulangan","meminjam barang tanpa izin"],0]
+],
+tik:[
+["Kamu ingin membuat teh manis. Langkah pertama algoritma yang tepat adalah …",["menyiapkan gelas, teh, gula, dan air panas","meminum teh","mengaduk teh","menuang air panas ke gelas"],0],
+["Lanjutkan pola: 2, 4, 6, 8, …",["10","9","12","16"],0],
+["Lanjutkan pola: segitiga, lingkaran, segitiga, lingkaran, …",["segitiga","lingkaran","persegi","bintang"],0],
+["Membersihkan kamar dibagi menjadi merapikan kasur, menyapu, dan menata buku. Cara berpikir ini disebut …",["dekomposisi","pengenalan pola","abstraksi","jaringan"],0],
+["Alat yang berfungsi sebagai alat input sekaligus output adalah …",["layar sentuh (touchscreen)","keyboard","printer","speaker"],0],
+["Scanner berfungsi untuk …",["memindai dokumen atau gambar ke komputer","mencetak dokumen","mengeluarkan suara","menyimpan listrik"],0],
+["Cara mematikan komputer yang benar adalah …",["melalui menu Shut Down","mencabut kabel listrik","menekan tombol power lama-lama setiap hari","menutup monitor"],0],
+["Email digunakan untuk …",["mengirim surat lewat internet","mencetak gambar","mengetik huruf","menyimpan data di flashdisk"],0],
+["Kata sandi yang paling kuat adalah …",["Kucing#2026","123456","aaaaaa","nama sendiri"],0],
+["Jaringan komputer yang menghubungkan komputer dalam satu gedung sekolah disebut …",["LAN","internet seluruh dunia","CPU","USB"],0]
+],
+mtk:[
+["Ada 3 rak buku. Setiap rak punya 4 baris, setiap baris berisi 5 buku. Jumlah buku seluruhnya …",["60","12","20","45"],0],
+["Rafi punya 24 permen. Ia memberi setiap temannya 6 permen sampai habis. Banyak teman yang mendapat permen …",["4","6","3","5"],0],
+["7 × … = 56",["8","7","9","6"],0],
+["… : 6 = 9",["54","15","45","63"],0],
+["72 kue dimasukkan ke dalam kotak. Setiap kotak berisi 8 kue. Banyak kotak yang diperlukan …",["9","8","7","10"],0],
+["Lina punya 18 stiker, Mira punya 6 stiker. Stiker Lina … kali stiker Mira.",["3","2","4","12"],0],
+["Pak Tani punya 5 kandang, setiap kandang berisi 6 ayam. Kemudian 8 ayam dijual. Sisa ayam …",["22","30","38","24"],0],
+["9 × 6 … 7 × 8. Tanda yang tepat adalah …",["<",">","=","+"],0],
+["35 kelereng dibagikan sama banyak kepada 6 anak sebanyak-banyaknya. Setiap anak mendapat … dan sisanya …",["5 kelereng, sisa 5","6 kelereng, sisa 0","5 kelereng, sisa 0","6 kelereng, sisa 1"],0],
+["Ani punya 14 jeruk, Budi punya 8 jeruk. Agar jeruk mereka sama banyak, Ani harus memberi Budi …",["3 jeruk","6 jeruk","4 jeruk","2 jeruk"],0],
+["Ada 5 baris kursi, setiap baris 8 kursi. Ternyata 6 kursi rusak. Kalimat matematika untuk kursi yang bisa dipakai adalah …",["(5 × 8) − 6 = 34","(5 + 8) − 6 = 7","(5 × 8) + 6 = 46","5 × (8 − 6) = 10"],0]
+],
+senbud:[
+["Pada gambar apel, bagian yang terkena cahaya dibuat lebih terang dan bagian lain lebih gelap. Ini menerapkan prinsip …",["gelap-terang","proporsi","irama","tekstur nyata"],0],
+["Gambar orang dengan kepala jauh lebih besar dari badannya disebut gambar yang …",["tidak proporsional","proporsional","bertekstur","berirama"],0],
+["Warna berikut yang BUKAN warna sekunder adalah …",["kuning","hijau","ungu","jingga"],0],
+["Bidang dalam seni rupa terbentuk dari …",["garis yang ujung-ujungnya bertemu","satu titik saja","campuran warna","tekstur kasar"],0],
+["Contoh tekstur semu adalah …",["gambar bulu kucing di buku cerita","kulit pohon","amplas","karpet berbulu"],0],
+["Cara membuat tekstur nyata pada gambar adalah …",["menempelkan pasir atau biji-bijian","mewarnai dengan pensil warna saja","mengarsir tipis","menghapus gambar"],0],
+["Ciri gambar dekoratif adalah …",["penuh hiasan dan bentuknya digayakan","harus sama persis dengan aslinya","tidak boleh berwarna","hanya berisi titik"],0],
+["Balon kata berbentuk gelembung-gelembung kecil seperti awan menunjukkan tokoh sedang …",["berpikir atau berkata dalam hati","berteriak","bernyanyi","tertidur"],0],
+["Lagu dengan tempo allegro cocok untuk suasana …",["gembira dan bersemangat","sedih","tenang menjelang tidur","berduka"],0],
+["Dalam grup band, alat musik yang berfungsi menjaga irama dan tempo adalah …",["drum","pianika","suling","biola"],0],
+["Pianika dimainkan dengan cara …",["ditiup sambil menekan tuts","dipetik senarnya","digesek","dipukul"],0]
+],
+ipas:[
+["Bagian lidah yang berbintil-bintil kecil untuk mengecap rasa disebut …",["papila","retina","pupil","gendang"],0],
+["Bagian mata yang menangkap bayangan benda disebut …",["retina","alis","bulu mata","kelopak mata"],0],
+["Bagian telinga yang pertama kali menangkap gelombang suara adalah …",["daun telinga","gendang telinga","rumah siput","saraf"],0],
+["Saat pilek, rasa makanan kurang terasa. Hal ini menunjukkan bahwa …",["indra pembau dan pengecap saling bekerja sama","lidah sedang rusak","makanan tidak dimasak","telinga tersumbat"],0],
+["Ulat makan banyak daun karena …",["membutuhkan energi untuk tumbuh dan menjadi kepompong","ingin cepat bertelur","tidak punya mulut","ingin menjadi belalang"],0],
+["Nimfa belalang bentuknya …",["mirip induknya, tetapi sayapnya belum sempurna","seperti ulat","seperti kepompong","seperti ikan kecil"],0],
+["Berudu bernapas dengan insang. Setelah menjadi katak dewasa, katak bernapas dengan …",["paru-paru dan kulit","insang saja","trakea","sirip"],0],
+["Jika semua kupu-kupu di sebuah taman hilang, akibatnya …",["banyak bunga tidak mengalami penyerbukan","bunga tumbuh lebih banyak","daun menjadi lebat","taman menjadi lebih indah"],0],
+["Teman baru dari daerah lain berbicara dengan logat berbeda. Sikap yang tepat adalah …",["menerima dan mengajaknya bermain","menertawakan logatnya","menjauhinya","menirukan logatnya untuk mengejek"],0],
+["Saat kerja bakti, temanmu yang bertugas menyapu bersamamu tidak hadir. Sikap bertanggung jawab adalah …",["tetap menyelesaikan tugas dengan baik","ikut pulang","menyapu setengahnya saja","mengadu sambil marah"],0]
+],
+sunda:[
+["Bapa keur … karung béas dina taktakna.",["manggul","nyuhun","ngelek","ngais"],0],
+["Indung keur … adi ku samping.",["ngais","manggul","nyuhun","ngajinjing"],0],
+["Wadah keur nyimpen béas di dapur disebut …",["pabeasan","korang","kendi","dompét"],0],
+["“Bangkong” dina basa Indonésia hartina …",["katak","kura-kura","kepiting","udang"],0],
+["Manuk nu buluna hideung sakabéh nyaéta …",["gagak","japati","cangkurileung","heulang"],0],
+["Dina kalimah “Isuk-isuk kénéh adi geus mandi”, kecap rajekanana nyaéta …",["isuk-isuk","kénéh","adi","mandi"],0],
+["Kaulinan oray-orayan dimaénkeun ku cara …",["barudak ngabaris bari nyekel taktak babaturan kawas oray","néangan babaturan nu nyumput","luluncatan dina kotak-kotak","ngalungkeun bal"],0],
+["Kaulinan gatrik dimaénkeun maké …",["dua potong awi nu panjang jeung pondok","bal","kuwuk dina papan","tali"],0],
+["Kecap “kumbah” lamun dijadikeun kecap pagawéan jadi …",["ngumbah","dikumbah","kumbahan","pangumbah"],0],
+["Ema keur … (goréng) hayam di dapur.",["ngagoréng","goréngan","digoréng","goréng"],0],
+["“Luncat jangkung” dina basa Indonésia hartina …",["lompat tinggi","lompat jauh","lari cepat","berenang"],0]
+]
+};
 const DAYS=[
  {d:"Senin",t:"30 November 2026"},{d:"Selasa",t:"1 Desember 2026"},{d:"Rabu",t:"2 Desember 2026"},
  {d:"Kamis",t:"3 Desember 2026"},{d:"Jumat",t:"4 Desember 2026"},{d:"Senin",t:"7 Desember 2026"},{d:"Selasa",t:"8 Desember 2026"}
@@ -582,11 +758,11 @@ function home(){
     subs.forEach(s=>{
       const b=best[s.id];
       h+='<button class="subj" data-id="'+s.id+'"><span class="em" aria-hidden="true">'+s.em+'</span><b>'+s.name+'</b>'+
-        (b!==undefined?'<small class="done">Nilai terbaik: '+b+'</small>':'<small>'+s.q.length+' soal</small>')+'</button>';
+        (b!==undefined?'<small class="done">Nilai terbaik: '+b+'</small>':'<small>'+PER+' soal acak</small>')+'</button>';
     });
     h+='</div></section>';
   });
-  h+='<p class="foot">Soal disusun berdasarkan kisi-kisi ASAS. Urutan pilihan jawaban diacak setiap kali latihan.</p>';
+  h+='<p class="foot">Setiap latihan berisi 25 soal yang diambil acak dari bank soal, termasuk soal tantangan ⭐. Urutan soal dan pilihan jawaban selalu berbeda setiap kali mencoba lagi.</p>';
   app.innerHTML=h;
   app.querySelectorAll(".subj").forEach(b=>b.onclick=()=>start(b.dataset.id));
   window.scrollTo(0,0);
@@ -594,7 +770,9 @@ function home(){
 
 function start(id){
   const s=DATA.find(x=>x.id===id);
-  const qs=s.q.map(([t,o,a])=>{const opts=shuffle(o.map((x,i)=>({x,ok:i===a})));return {t,opts}});
+  const hard=(HARD[id]||[]).map(q=>[q[0],q[1],q[2],1]);
+  const pool=hard.concat(shuffle(s.q).slice(0,Math.max(0,PER-hard.length)));
+  const qs=shuffle(pool).map(([t,o,a,h])=>{const opts=shuffle(o.map((x,i)=>({x,ok:i===a})));return {t,opts,h}});
   state={s,qs,i:0,right:0,wrong:[]};
   render();
 }
@@ -604,7 +782,7 @@ function render(){
   const q=qs[i];
   let h='<div class="top"><button class="back" id="back">← Kembali</button><h2>'+s.em+' '+s.name+'</h2></div>';
   h+='<div class="bar"><i style="width:'+(i/qs.length*100)+'%"></i></div><div class="count"><span>Soal '+(i+1)+' dari '+qs.length+'</span><span>Benar: '+state.right+'</span></div>';
-  h+='<div class="qcard"><p class="qtext">'+fmt(q.t)+'</p><div class="opts">';
+  h+='<div class="qcard">'+(q.h?'<span class="tag">⭐ Soal tantangan</span>':'')+'<p class="qtext">'+fmt(q.t)+'</p><div class="opts">';
   q.opts.forEach((o,k)=>{h+='<button class="opt" data-k="'+k+'"><span class="l">'+"ABCD"[k]+'</span><span class="t">'+fmt(o.x)+'</span></button>'});
   h+='</div><div class="feedback" id="fb" aria-live="polite"></div><div id="next"></div></div>';
   app.innerHTML=h;
